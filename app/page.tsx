@@ -158,11 +158,12 @@ export default function Home() {
               <button
                 id="no-button"
                 onMouseEnter={escapeNo}
-                onTouchStart={(e) => {
-                  e.preventDefault();
-                  escapeNo();
+                onPointerDown={(e) => {
+                  if (e.pointerType === "touch") {
+                    e.preventDefault();
+                    escapeNo();
+                  }
                 }}
-                onClick={escapeNo}
                 style={
                   noEscaped
                     ? {
