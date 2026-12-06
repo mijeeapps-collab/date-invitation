@@ -115,7 +115,7 @@ export default function Home() {
           <>
             {/* Огноо сонгох */}
             <div className="mt-8 text-left">
-              <label className="block text-pink-600 font-bold mb-2">
+              <label className="mb-3 block text-pink-600 font-bold">
                 📅 Хэзээ хамтдаа болзох вэ?
               </label>
 
@@ -126,7 +126,8 @@ export default function Home() {
                 min={new Date().toLocaleDateString("en-CA", {
                   timeZone: "Asia/Tokyo",
                 })}
-                className="w-full rounded-xl border border-pink-200 bg-white px-4 py-3 outline-none focus:ring-2 focus:ring-pink-300 text-gray-700"
+                style={{ colorScheme: "light" }}
+                className="block w-full min-w-0 appearance-none rounded-2xl border-2 border-pink-200 bg-pink-50 px-4 py-4 text-base font-semibold text-gray-700 shadow-sm outline-none focus:border-pink-400 focus:ring-4 focus:ring-pink-100"
               />
             </div>
 
