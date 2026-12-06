@@ -15,30 +15,40 @@ export default function Home() {
   const [noEscaped, setNoEscaped] = useState(false);
 
   // Үгүй товчийг зугтаах
-  // const escapeNo = () => {
-  //   const maxX = Math.max(0, window.innerWidth - 170);
-  //   const maxY = Math.max(0, window.innerHeight - 80);
+  
+  const escapeMessages = [
+    "😜 Барьж чадахгүй!",
+    "🙈 Намайг битгий бариарай!",
+    "🏃 Би зугтлаа!",
+    "😂 Үгүй л гэж байна шүү!",
+    "💕 Тийм товчоо дараач!",
+    "🤭 Хэхэ, алдчихлаа!",
+    "🐰 Баяртай!",
+    "❤️ Намайг баривал Тийм дараарай!",
+  ];
 
-  //   setNoPosition({
-  //     left: Math.random() * maxX,
-  //     top: Math.random() * maxY,
-  //   });
-
-  //   setNoEscaped(true);
-  //   setNoText("😜 Барьж чадахгүй!");
-  // };
   const escapeNo = () => {
-  const maxX = 180;
-  const maxY = 100;
+    const buttonWidth = 260;
+    const buttonHeight = 70;
+
+    const maxX = Math.max(0, window.innerWidth - buttonWidth);
+    const maxY = Math.max(0, window.innerHeight - buttonHeight);
 
     setNoPosition({
-      left: Math.random() * maxX - maxX / 2,
-      top: Math.random() * maxY - maxY / 2,
+      left: Math.random() * maxX,
+      top: Math.random() * maxY,
     });
 
     setNoEscaped(true);
-    setNoText("😜 Үгүй гэж үү? Барьж чадахгүй!");
+
+    setNoText((previous) => {
+      const currentIndex = escapeMessages.indexOf(previous);
+      return escapeMessages[
+        (currentIndex + 1) % escapeMessages.length
+      ];
+    });
   };
+
 
   // Тийм товч
   const handleAccept = async () => {
@@ -131,40 +141,22 @@ export default function Home() {
                 ❤️ Тийм. Мэдээж би явна！！
               </button>
 
-              {/* <button
-                onMouseEnter={escapeNo}
-                onTouchStart={escapeNo}
-                onClick={escapeNo}
-                style={
-                  noEscaped
-                    ? {
-                        position: "fixed",
-                        top: noPosition.top,
-                        left: noPosition.left,
-                        zIndex: 50,
-                      }
-                    : {}
-                }
-                className="rounded-full border border-pink-400 bg-white px-8 py-3 text-pink-600 transition whitespace-nowrap"
-              >
-                {noText}
-              </button> */}
               <button
                 onMouseEnter={escapeNo}
+                onMouseMove={escapeNo}
                 onTouchStart={(e) => {
                   e.preventDefault();
                   escapeNo();
                 }}
                 onClick={escapeNo}
                 style={{
-                  position: "relative",
-                  transform: noEscaped
-                    ? `translate(${noPosition.left}px, ${noPosition.top}px)`
-                    : "translate(0, 0)",
-                  transition: "transform 0.2s ease",
-                  zIndex: 50,
+                  position: noEscaped ? "fixed" : "relative",
+                  top: noEscaped ? noPosition.top : undefined,
+                  left: noEscaped ? noPosition.left : undefined,
+                  zIndex: 9999,
+                  transition: "top 0.08s ease, left 0.08s ease",
                 }}
-                className="rounded-full border border-pink-400 bg-white px-8 py-3 text-pink-600 whitespace-nowrap"
+                className="rounded-full border border-pink-400 bg-white px-8 py-3 text-pink-600 font-bold whitespace-nowrap shadow-lg"
               >
                 {noText}
               </button>
