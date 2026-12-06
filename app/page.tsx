@@ -15,17 +15,29 @@ export default function Home() {
   const [noEscaped, setNoEscaped] = useState(false);
 
   // Үгүй товчийг зугтаах
+  // const escapeNo = () => {
+  //   const maxX = Math.max(0, window.innerWidth - 170);
+  //   const maxY = Math.max(0, window.innerHeight - 80);
+
+  //   setNoPosition({
+  //     left: Math.random() * maxX,
+  //     top: Math.random() * maxY,
+  //   });
+
+  //   setNoEscaped(true);
+  //   setNoText("😜 Барьж чадахгүй!");
+  // };
   const escapeNo = () => {
-    const maxX = Math.max(0, window.innerWidth - 170);
-    const maxY = Math.max(0, window.innerHeight - 80);
+  const maxX = 180;
+  const maxY = 100;
 
     setNoPosition({
-      left: Math.random() * maxX,
-      top: Math.random() * maxY,
+      left: Math.random() * maxX - maxX / 2,
+      top: Math.random() * maxY - maxY / 2,
     });
 
     setNoEscaped(true);
-    setNoText("😜 Барьж чадахгүй!");
+    setNoText("😜 Үгүй гэж үү? Барьж чадахгүй!");
   };
 
   // Тийм товч
@@ -119,7 +131,7 @@ export default function Home() {
                 ❤️ Тийм. Мэдээж би явна！！
               </button>
 
-              <button
+              {/* <button
                 onMouseEnter={escapeNo}
                 onTouchStart={escapeNo}
                 onClick={escapeNo}
@@ -134,6 +146,25 @@ export default function Home() {
                     : {}
                 }
                 className="rounded-full border border-pink-400 bg-white px-8 py-3 text-pink-600 transition whitespace-nowrap"
+              >
+                {noText}
+              </button> */}
+              <button
+                onMouseEnter={escapeNo}
+                onTouchStart={(e) => {
+                  e.preventDefault();
+                  escapeNo();
+                }}
+                onClick={escapeNo}
+                style={{
+                  position: "relative",
+                  transform: noEscaped
+                    ? `translate(${noPosition.left}px, ${noPosition.top}px)`
+                    : "translate(0, 0)",
+                  transition: "transform 0.2s ease",
+                  zIndex: 50,
+                }}
+                className="rounded-full border border-pink-400 bg-white px-8 py-3 text-pink-600 whitespace-nowrap"
               >
                 {noText}
               </button>
