@@ -28,27 +28,20 @@ export default function Home() {
   ];
 
   const escapeNo = () => {
-    const card = document.getElementById("date-card");
+    const area = document.getElementById("button-area");
     const button = document.getElementById("no-button");
 
-    if (!card || !button) return;
+    if (!area || !button) return;
 
-    const cardRect = card.getBoundingClientRect();
+    const areaRect = area.getBoundingClientRect();
     const buttonRect = button.getBoundingClientRect();
 
-    const maxX = Math.max(
-      0,
-      cardRect.width - buttonRect.width - 32
-    );
-
-    const maxY = Math.max(
-      0,
-      cardRect.height - buttonRect.height - 32
-    );
+    const maxX = Math.max(0, areaRect.width - buttonRect.width - 16);
+    const maxY = 35;
 
     setNoPosition({
-      x: 16 + Math.random() * maxX,
-      y: 16 + Math.random() * maxY,
+      x: Math.random() * maxX,
+      y: Math.random() * maxY,
     });
 
     setNoEscaped(true);
@@ -147,11 +140,13 @@ export default function Home() {
             </div>
 
             {/* Товчнууд */}
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row justify-center items-center">
-
+            <div
+              id="button-area"
+              className="mt-10 relative flex flex-col sm:flex-row justify-center items-center gap-4 min-h-[130px]"
+            >
               <button
                 onClick={handleAccept}
-                className="rounded-full bg-pink-500 px-8 py-3 text-white font-bold hover:bg-pink-600 transition shadow-lg"
+                className="relative z-10 rounded-full bg-pink-500 px-8 py-3 text-white font-bold hover:bg-pink-600 transition shadow-lg"
               >
                 ❤️ Тийм. Мэдээж би явна！！
               </button>
@@ -173,6 +168,7 @@ export default function Home() {
                         top: noPosition.y,
                         transition: "left 0.35s ease, top 0.35s ease",
                         zIndex: 20,
+                        touchAction: "none",
                       }
                     : {}
                 }
@@ -180,12 +176,7 @@ export default function Home() {
               >
                 {noText}
               </button>
-
             </div>
-
-            <p className="mt-5 text-sm text-pink-400">
-              🤭 Үгүй товчийг барьж чадах уу?
-            </p>
           </>
         ) : (
           /* БОЛЗОО БАТАЛГААЖСАН */
