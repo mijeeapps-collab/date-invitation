@@ -141,9 +141,9 @@ export default function Home() {
 
             {/* Товчнууд */}
             <div
-              id="button-area"
-              className="mt-10 relative flex flex-col sm:flex-row justify-center items-center gap-4 min-h-[130px]"
+              className="mt-10 flex flex-col sm:flex-row justify-center items-center gap-4"
             >
+              {/* Тийм товч */}
               <button
                 onClick={handleAccept}
                 className="relative z-10 rounded-full bg-pink-500 px-8 py-3 text-white font-bold hover:bg-pink-600 transition shadow-lg"
@@ -151,31 +151,37 @@ export default function Home() {
                 ❤️ Тийм. Мэдээж би явна！！
               </button>
 
-              <button
-                id="no-button"
-                onMouseEnter={escapeNo}
-                onPointerDown={(e) => {
-                  if (e.pointerType === "touch") {
-                    e.preventDefault();
-                    escapeNo();
-                  }
-                }}
-                style={
-                  noEscaped
-                    ? {
-                        position: "absolute",
-                        left: noPosition.x,
-                        top: noPosition.y,
-                        transition: "left 0.35s ease, top 0.35s ease",
-                        zIndex: 20,
-                        touchAction: "none",
-                      }
-                    : {}
-                }
-                className="rounded-full border-2 border-orange-500 bg-orange-500 px-8 py-3 text-white font-extrabold shadow-lg hover:bg-orange-600 whitespace-nowrap"
+              {/* Үгүй товчны тусдаа зугтах хүрээ */}
+              <div
+                id="button-area"
+                className="relative w-[220px] h-[65px] flex items-center justify-center"
               >
-                {noText}
-              </button>
+                <button
+                  id="no-button"
+                  onMouseEnter={escapeNo}
+                  onPointerDown={(e) => {
+                    if (e.pointerType === "touch") {
+                      e.preventDefault();
+                      escapeNo();
+                    }
+                  }}
+                  style={
+                    noEscaped
+                      ? {
+                          position: "absolute",
+                          left: noPosition.x,
+                          top: noPosition.y,
+                          transition: "left 0.35s ease, top 0.35s ease",
+                          zIndex: 20,
+                          touchAction: "none",
+                        }
+                      : {}
+                  }
+                  className="rounded-full border-2 border-orange-500 bg-orange-500 px-6 py-3 text-white font-extrabold shadow-lg hover:bg-orange-600 whitespace-nowrap"
+                >
+                  {noText}
+                </button>
+              </div>
             </div>
           </>
         ) : (
