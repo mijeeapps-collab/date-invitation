@@ -209,7 +209,7 @@ export default function Home() {
             <div className="relative z-10">
 
               <div className="text-6xl animate-bounce mb-6">
-                💑
+                🥰
               </div>
 
               <h3 className="text-3xl sm:text-4xl font-bold text-pink-600">
