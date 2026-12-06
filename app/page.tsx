@@ -9,8 +9,8 @@ export default function Home() {
   const [suggestion, setSuggestion] = useState("");
   const [noText, setNoText] = useState("😊 Үгүй");
   const [noPosition, setNoPosition] = useState({
-    top: 0,
-    left: 0,
+    x: 0,
+    y: 0,
   });
   const [noEscaped, setNoEscaped] = useState(false);
 
@@ -28,23 +28,35 @@ export default function Home() {
   ];
 
   const escapeNo = () => {
-    const buttonWidth = 260;
-    const buttonHeight = 70;
+    const card = document.getElementById("date-card");
+    const button = document.getElementById("no-button");
 
-    const maxX = Math.max(0, window.innerWidth - buttonWidth);
-    const maxY = Math.max(0, window.innerHeight - buttonHeight);
+    if (!card || !button) return;
+
+    const cardRect = card.getBoundingClientRect();
+    const buttonRect = button.getBoundingClientRect();
+
+    const maxX = Math.max(
+      0,
+      cardRect.width - buttonRect.width - 32
+    );
+
+    const maxY = Math.max(
+      0,
+      cardRect.height - buttonRect.height - 32
+    );
 
     setNoPosition({
-      left: Math.random() * maxX,
-      top: Math.random() * maxY,
+      x: 16 + Math.random() * maxX,
+      y: 16 + Math.random() * maxY,
     });
 
     setNoEscaped(true);
 
     setNoText((previous) => {
-      const currentIndex = escapeMessages.indexOf(previous);
+      const index = escapeMessages.indexOf(previous);
       return escapeMessages[
-        (currentIndex + 1) % escapeMessages.length
+        (index + 1) % escapeMessages.length
       ];
     });
   };
@@ -74,7 +86,10 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-linear-to-b from-pink-100 via-rose-50 to-white flex items-center justify-center p-6">
 
-      <div className="max-w-xl w-full rounded-3xl bg-white/80 backdrop-blur-lg shadow-2xl p-8 sm:p-10 text-center">
+      <div
+        id="date-card"
+        className="relative max-w-xl w-full rounded-3xl bg-white/80 backdrop-blur-lg shadow-2xl p-8 sm:p-10 text-center overflow-hidden"
+      >
 
         <h1 className="text-5xl mb-6">❤️</h1>
 
@@ -142,21 +157,25 @@ export default function Home() {
               </button>
 
               <button
+                id="no-button"
                 onMouseEnter={escapeNo}
-                onMouseMove={escapeNo}
                 onTouchStart={(e) => {
                   e.preventDefault();
                   escapeNo();
                 }}
                 onClick={escapeNo}
-                style={{
-                  position: noEscaped ? "fixed" : "relative",
-                  top: noEscaped ? noPosition.top : undefined,
-                  left: noEscaped ? noPosition.left : undefined,
-                  zIndex: 9999,
-                  transition: "top 0.08s ease, left 0.08s ease",
-                }}
-                className="rounded-full border border-pink-400 bg-white px-8 py-3 text-pink-600 font-bold whitespace-nowrap shadow-lg"
+                style={
+                  noEscaped
+                    ? {
+                        position: "absolute",
+                        left: noPosition.x,
+                        top: noPosition.y,
+                        transition: "left 0.35s ease, top 0.35s ease",
+                        zIndex: 20,
+                      }
+                    : {}
+                }
+                className="rounded-full border-2 border-orange-500 bg-orange-500 px-8 py-3 text-white font-extrabold shadow-lg hover:bg-orange-600 whitespace-nowrap"
               >
                 {noText}
               </button>
