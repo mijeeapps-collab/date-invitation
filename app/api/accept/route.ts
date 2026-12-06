@@ -27,7 +27,6 @@ export async function POST(req: Request) {
       `🎉 回答：${body.answer || "未回答"}\n\n` +
       `📅 デートの日：${date}\n\n` +
       `💌 行きたい場所・リクエスト：\n${suggestion}\n\n` +
-      `📍 集合場所：東京駅\n\n` +
       `🍽 デートプラン：\n` +
       `・ランチ\n` +
       `・水族館\n` +
