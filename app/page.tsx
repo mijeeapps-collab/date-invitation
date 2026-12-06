@@ -1,81 +1,212 @@
+
 "use client";
 
 import { useState } from "react";
 
 export default function Home() {
   const [accepted, setAccepted] = useState(false);
+  const [date, setDate] = useState("");
+  const [suggestion, setSuggestion] = useState("");
+  const [noText, setNoText] = useState("😊 Үгүй");
+  const [noPosition, setNoPosition] = useState({
+    top: 0,
+    left: 0,
+  });
+  const [noEscaped, setNoEscaped] = useState(false);
 
+  // Үгүй товчийг зугтаах
+  const escapeNo = () => {
+    const maxX = Math.max(0, window.innerWidth - 170);
+    const maxY = Math.max(0, window.innerHeight - 80);
+
+    setNoPosition({
+      left: Math.random() * maxX,
+      top: Math.random() * maxY,
+    });
+
+    setNoEscaped(true);
+    setNoText("😜 Барьж чадахгүй!");
+  };
+
+  // Тийм товч
   const handleAccept = async () => {
     setAccepted(true);
 
-    await fetch("/api/accept", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        answer: "Тийм ❤️",
-      }),
-    });
+    try {
+      await fetch("/api/accept", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          answer: "Тийм ❤️",
+          date,
+          suggestion,
+        }),
+      });
+    } catch (error) {
+      console.error("Failed to save response:", error);
+    }
   };
 
-  const [noText, setNoText] = useState("😊 Өөр өдөр зүгээрээ。");
-
   return (
-    <main className="min-h-screen bg-gradient-to-b from-pink-100 via-rose-50 to-white flex items-center justify-center p-6">
-      <div className="max-w-xl w-full rounded-3xl bg-white/80 backdrop-blur-lg shadow-2xl p-10 text-center">
+    <main className="min-h-screen bg-linear-to-b from-pink-100 via-rose-50 to-white flex items-center justify-center p-6">
+
+      <div className="max-w-xl w-full rounded-3xl bg-white/80 backdrop-blur-lg shadow-2xl p-8 sm:p-10 text-center">
 
         <h1 className="text-5xl mb-6">❤️</h1>
 
-        <h2 className="text-4xl font-bold text-pink-600 mb-6">
-          Хөөрхөн Энхзул та надтай болзоонд явах уу？
+        <h2 className="text-3xl sm:text-4xl font-bold text-pink-600 mb-6">
+          Хөөрхөн Оюунгэрэл тантай болзоонд явж болох уу？
         </h2>
 
         <p className="text-gray-700 leading-8 text-lg">
-          Чамтай танилцсандаа их азтай гэж боддог. <br />
-          <br />
-          Би чамд нэгэн санал тавихыг хүсч байна. <br />
-          <br />
-          <br />
-          Хэрвээ боломжтой бол, надтай хамтдаа нэгэн өдрийг өнгөрөөхийг хүсч байна. <br />  
-          <br />
-          Хэрвээ та сонирхож байвал, доорх товчлуур дээр дарж надад мэдэгдээрэй. <br />
+          Би чамд нэгэн санал тавихыг хүсч байна.
+          <br /><br />
+          Хэрвээ боломжтой бол, надтай хамтдаа
+          нэгэн өдрийг өнгөрөөхийг хүсч байна.
+          <br /><br />
+          Хэрвээ чи сонирхож байвал доорх хэсгийг бөглөөрэй ❤️
         </p>
 
-        <div className="mt-8 space-y-2 text-gray-600">
-          <p>📅 8月6日（Пүрэв）</p>
+        <div className="mt-8 space-y-3 text-gray-600">
           <p>📍 Цуглах газар: Токио төв буудал</p>
           <p>🍽 Өдрийн зоог → Аквариум → Кафе</p>
           <p>Тэр өдөрт чиний хүссэн газруудаар явж болно 🫠</p>
         </div>
 
         {!accepted ? (
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row justify-center">
-            <button
-              onClick={handleAccept}
-              className="rounded-full bg-pink-500 px-8 py-3 text-white font-bold hover:bg-pink-600 transition"
-            >
-              ❤️ Тийм. Мэдээж би явна！！
-            </button>
+          <>
+            {/* Огноо сонгох */}
+            <div className="mt-8 text-left">
+              <label className="block text-pink-600 font-bold mb-2">
+                📅 Хэзээ хамтдаа болзох вэ?
+              </label>
 
-            <button
-            onClick={() => setNoText("Үгүй 🙂‍↔️ Тийм товчыг дар!")}
-            className="rounded-full border border-pink-400 px-8 py-3 text-pink-600 hover:bg-pink-50 transition max-w-xs w-full sm:w-auto whitespace-normal text-center"
-          >
-            {noText}
-          </button>
-          </div>
-        ) : (
-          <div className="mt-10">
-            <h3 className="text-3xl font-bold text-pink-600">
-              🎉 Баярлалаа！！
-            </h3>
+              <input
+                type="date"
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+                min={new Date().toLocaleDateString("en-CA", {
+                  timeZone: "Asia/Tokyo",
+                })}
+                className="w-full rounded-xl border border-pink-200 bg-white px-4 py-3 outline-none focus:ring-2 focus:ring-pink-300 text-gray-700"
+              />
+            </div>
 
-            <p className="mt-4 text-lg">
-              Хамт нэгэн өдрийг хөгжилтэй өнгөрөөе ❤️
+            {/* Date санал */}
+            <div className="mt-6 text-left">
+              <label className="block text-pink-600 font-bold mb-2">
+                💌 Чи хаашаа явмаар байна?
+              </label>
+
+              <textarea
+                value={suggestion}
+                onChange={(e) => setSuggestion(e.target.value)}
+                placeholder="Жишээ нь: Диснейлэнд явмаар байна, гоё ресторан ормоор байна гэх мэт..."
+                rows={4}
+                className="w-full rounded-xl border border-pink-200 bg-white px-4 py-3 outline-none focus:ring-2 focus:ring-pink-300 text-gray-700 resize-none"
+              />
+            </div>
+
+            {/* Товчнууд */}
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row justify-center items-center">
+
+              <button
+                onClick={handleAccept}
+                className="rounded-full bg-pink-500 px-8 py-3 text-white font-bold hover:bg-pink-600 transition shadow-lg"
+              >
+                ❤️ Тийм. Мэдээж би явна！！
+              </button>
+
+              <button
+                onMouseEnter={escapeNo}
+                onTouchStart={escapeNo}
+                onClick={escapeNo}
+                style={
+                  noEscaped
+                    ? {
+                        position: "fixed",
+                        top: noPosition.top,
+                        left: noPosition.left,
+                        zIndex: 50,
+                      }
+                    : {}
+                }
+                className="rounded-full border border-pink-400 bg-white px-8 py-3 text-pink-600 transition whitespace-nowrap"
+              >
+                {noText}
+              </button>
+
+            </div>
+
+            <p className="mt-5 text-sm text-pink-400">
+              🤭 Үгүй товчийг барьж чадах уу?
             </p>
+          </>
+        ) : (
+          /* БОЛЗОО БАТАЛГААЖСАН */
+          <div className="mt-10 relative overflow-hidden py-10">
+
+            {/* Хөөрөх зүрхнүүд */}
+            {Array.from({ length: 30 }).map((_, i) => (
+              <span
+                key={i}
+                className="floating-heart"
+                style={{
+                  left: `${(i * 37) % 100}%`,
+                  animationDelay: `${(i % 10) * 0.3}s`,
+                  animationDuration: `${3 + (i % 5) * 0.7}s`,
+                  fontSize: `${18 + (i % 4) * 7}px`,
+                }}
+              >
+                {["❤️", "💕", "💗", "💖", "💘"][i % 5]}
+              </span>
+            ))}
+
+            <div className="relative z-10">
+
+              <div className="text-6xl animate-bounce mb-6">
+                💑
+              </div>
+
+              <h3 className="text-3xl sm:text-4xl font-bold text-pink-600">
+                🎉 Бидний болзоо баталгаажлаа!
+              </h3>
+
+              <p className="mt-5 text-lg text-gray-700">
+                Чамтайгаа уулзахыг тэсэн ядан хүлээж байна ❤️
+              </p>
+
+              {date && (
+                <p className="mt-5 text-pink-600 font-bold">
+                  📅 Болзох өдөр: {date}
+                </p>
+              )}
+
+              {suggestion && (
+                <div className="mt-4 rounded-2xl bg-pink-50 p-4">
+                  <p className="font-bold text-pink-600">
+                    💌 Чиний санал:
+                  </p>
+                  <p className="mt-2 text-gray-700 whitespace-pre-wrap">
+                    {suggestion}
+                  </p>
+                </div>
+              )}
+
+              <p className="mt-8 text-xl font-bold text-pink-500">
+                Хамтдаа мартагдашгүй дурсамж бүтээцгээе 🥰
+              </p>
+
+              <div className="mt-6 text-3xl">
+                💕 💗 💖 💘 💕
+              </div>
+
+            </div>
           </div>
         )}
+
       </div>
     </main>
   );
